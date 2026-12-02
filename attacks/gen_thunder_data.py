@@ -101,6 +101,29 @@ def compose_L():
         Lrows.append(sorted(k for k, v in cnt.items() if v & 1))
     return Lrows
 
+def invert_L(Lrows):
+    """Return Linvrows[o] = input bits s such that  L^{-1}(w)[o] = XOR_s w[s].
+       Capacity bits are exactly state bits 0..nc*64-1, so Linvrows[0:nc*64]
+       express the input's capacity as a linear form of w = L(input)."""
+    L = [0]*NB
+    for o in range(NB):
+        m = 0
+        for s in Lrows[o]: m |= (1 << s)
+        L[o] = m
+    A = [(L[o] << NB) | (1 << o) for o in range(NB)]   # [L | I]
+    for col in range(NB):
+        bitpos = NB + col
+        piv = -1
+        for r in range(col, NB):
+            if (A[r] >> bitpos) & 1: piv = r; break
+        if piv < 0: sys.exit("VALIDATION FAILED: L singular")
+        A[col], A[piv] = A[piv], A[col]
+        prow = A[col]
+        for r in range(NB):
+            if r != col and (A[r] >> bitpos) & 1:
+                A[r] ^= prow
+    return [[s for s in range(NB) if (A[o] >> s) & 1] for o in range(NB)]
+
 # ----------------------------------------------------------------------------
 # Direct reference implementation of rho, theta, pi (for validation)
 # ----------------------------------------------------------------------------
@@ -208,7 +231,7 @@ INSTANCES = {   # inst -> (h, c, r, nc, nr, nd)
     1024: (1024,1088,512, 17, 8, 16),
 }
 
-def emit_dzn(path, inst, scale):
+def emit_dzn(path, inst, scale, v2=False):
     h, c, r, nc, nr, nd = INSTANCES[inst]
     Lrows = compose_L()
     validate(Lrows)
@@ -220,26 +243,38 @@ def emit_dzn(path, inst, scale):
             if ddt[a][d] > 0:
                 trans.append((a, d, weight_scaled(ddt[a][d], scale)))
     with open(path, "w") as f:
-        f.write(f"% Thunder-{inst} instance data (auto-generated)\n")
+        f.write(f"% Thunder-{inst} instance data (auto-generated, {'v2' if v2 else 'v1'})\n")
         f.write(f"NC = {nc};\nND = {nd};\n")
         f.write(f"SCALE = {scale};\n")
         f.write(f"NT = {len(trans)};\n")
         f.write("DDT = array2d(1..NT,1..3,[\n")
         f.write(",\n".join(f"  {a},{d},{w}" for (a,d,w) in trans))
         f.write("\n]);\n")
-        # explicit sub-step wiring for the layered model
-        rsrc = [rho_src(o) for o in range(NB)]
-        psrc = [pi_src(o)  for o in range(NB)]
-        f.write("RHOsrc = array1d(0..1599, [" + ",".join(map(str,rsrc)) + "]);\n")
-        f.write("PIsrc  = array1d(0..1599, [" + ",".join(map(str,psrc)) + "]);\n")
-    print(f"[ok] wrote {path}: inst {inst} (nc={nc},nr={nr},nd={nd}), "
-          f"{len(trans)} DDT transitions, scale {scale}", file=sys.stderr)
+        if v2:
+            ncap = nc * 64
+            Linv = invert_L(Lrows)                       # full L^{-1} rows
+            capacity_rows = Linv[:ncap]                  # cap bits are 0..ncap-1
+            f.write(f"NCAP = {ncap};\n")
+            f.write("Lrows = array1d(0..1599, [\n")
+            f.write(",\n".join("  {" + ",".join(map(str,row)) + "}" for row in Lrows))
+            f.write("\n]);\n")
+            f.write(f"LinvCapRows = array1d(0..{ncap-1}, [\n")
+            f.write(",\n".join("  {" + ",".join(map(str,row)) + "}" for row in capacity_rows))
+            f.write("\n]);\n")
+        else:
+            rsrc = [rho_src(o) for o in range(NB)]
+            psrc = [pi_src(o)  for o in range(NB)]
+            f.write("RHOsrc = array1d(0..1599, [" + ",".join(map(str,rsrc)) + "]);\n")
+            f.write("PIsrc  = array1d(0..1599, [" + ",".join(map(str,psrc)) + "]);\n")
+    print(f"[ok] wrote {path}: inst {inst} ({'v2' if v2 else 'v1'}) "
+          f"(nc={nc},nr={nr},nd={nd}), {len(trans)} DDT transitions", file=sys.stderr)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--inst", type=int, default=512, choices=[512,768,1024])
     ap.add_argument("--scale", type=int, default=1000)
+    ap.add_argument("--v2", action="store_true", help="emit data for the v2 (psi-boundary) model")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    out = a.out or f"data_inst{a.inst}.dzn"
-    emit_dzn(out, a.inst, a.scale)
+    out = a.out or (f"data_v2_inst{a.inst}.dzn" if a.v2 else f"data_inst{a.inst}.dzn")
+    emit_dzn(out, a.inst, a.scale, v2=a.v2)

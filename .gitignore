@@ -9,3 +9,5 @@ __pycache__/
 attacks/data_test_*.dzn
 # leftover scratch folder (superseded by attacks/)
 collision/
+attacks/data_v2_*.dzn
+attacks/libshim/
