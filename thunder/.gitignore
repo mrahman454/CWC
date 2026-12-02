@@ -1,0 +1,15 @@
+# runtime search logs
+attacks/results/*.log
+# python / minizinc build artifacts
+__pycache__/
+*.pyc
+*.fzn
+*.ozn
+# scratch test data
+attacks/data_test_*.dzn
+# leftover scratch folder (superseded by attacks/)
+collision/
+attacks/data_v2_*.dzn
+attacks/libshim/
+attacks/data_kernel.dzn
+attacks/data_2round.dzn
