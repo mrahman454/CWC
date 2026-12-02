@@ -40,3 +40,20 @@ The efficient path to higher rounds is a **two-stage truncated→bitwise** searc
 (minimise active S-boxes at the column/activity level first, then instantiate the
 bitwise differences on the found pattern); this is not yet implemented for
 Thunder's twin-column-parity θ.
+
+## Two-stage kernel search (attempted)
+
+`thunder_stage1.mzn` is the kernel-restricted activity-only stage-1 (relax ψ to
+activity, force θ-kernel P=Q=0).  It does **not** converge to the sparse optimum:
+R=2 min-active streams down only to ~109 (KERNEL=1) / ~112 (KERNEL=2) and
+at-most-12 is UNKNOWN in the time tried.  The same convergence wall appears across
+every approach attempted (bitwise v1, L⁻¹-boundary v2, SAT/CryptoMiniSat,
+truncated-S-box, and this kernel two-stage): **finding the sparse in-kernel optimum
+(12 active for R=2) is the hard part, and off-the-shelf CP/SAT solvers with these
+encodings do not reach it.**  v2 reaches the out-of-kernel 22, not the global 12.
+
+This matches the known difficulty of Keccak-style trail search, where the sparse
+in-kernel (column-parity-kernel) trails are enumerated by *dedicated* combinatorial
+algorithms, not generic MILP/SAT optimisation.  Reproducing the designers' R≥2
+counts (12/106/401/…) needs that specialised kernel enumeration or their own tuned
+tooling — not achieved here.
