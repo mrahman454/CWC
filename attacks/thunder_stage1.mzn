@@ -74,7 +74,7 @@ constraint forall(b in BLK, i in RND, x in 0..4, y in 0..4, z in 0..63)(
 constraint forall(b in BLK, i in RND, o in BITS)( U[b,i,o] = AT[b,i, PIsrc[o]] );
 
 % ---- theta-kernel restriction (optional) -----------------------------------
-constraint forall(b in BLK, i in 1..KERNEL, x in 0..4, z in 0..63)(
+constraint forall(b in BLK, i in (R-KERNEL+1)..R, x in 0..4, z in 0..63)(
    P[b,i,x,z] = false /\ Q[b,i,x,z] = false );
 
 % ---- STAGE-1 truncated psi: activity only (din col active <=> dout col active)

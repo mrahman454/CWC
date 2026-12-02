@@ -57,3 +57,25 @@ in-kernel (column-parity-kernel) trails are enumerated by *dedicated* combinator
 algorithms, not generic MILP/SAT optimisation.  Reproducing the designers' R≥2
 counts (12/106/401/…) needs that specialised kernel enumeration or their own tuned
 tooling — not achieved here.
+
+## RESOLVED: kernel-core trail search works
+
+The earlier convergence wall was two mistakes, now fixed:
+1. The in-kernel trail has the **second** θ in the kernel, not the first
+   (verified: `θ(ρ(b1)) == ρ(b1)`, P=Q=0 exactly) — I had been forcing the wrong round.
+2. The **dense input must not be modeled**.  A 2-round trail's weight is
+   `min_rev(b1) + min_dir(a2)` with `a2 = π(ρ(b1))` when the second θ is in the
+   kernel, so the search is only over the sparse round-1 output `b1` in the
+   θ-kernel subspace (dim 975), with per-column weight lookups.
+
+`thunder_2round.mzn` / `thunder_kernel.mzn` (+ `gen_kernel_data.py`) implement this.
+
+**Validated result (reproduces the spec exactly):**
+
+| rounds | this model | spec (Table 9, in-kernel) |
+|---|---|---|
+| R=2 | **weight 14.316, 12 active S-boxes** | 2⁻¹⁴·³¹, 12 |
+
+`thunder_kernel.mzn` generalises to R rounds (chain sparse in-kernel ψ-outputs
+`b₁…b_{R−1}`, exact DDT on the middle rounds, `min_rev`/`min_dir` on the ends).
+R≥3 are larger optima (spec: 106 at R=3) and run as longer background searches.
