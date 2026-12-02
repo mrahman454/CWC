@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img"
+           aria-label="Three stacked rounds of XRH-p. Each round applies Super S-box S' (S-to-the-4, MDS, S-to-the-4), then Super Mixcolumn M' (shift-row, MDS, inverse shift-row), then XOR of the round constant into row 0. The shift-row is SR_X in round 0, SR_Y in round 1, SR_Z in round 2; everything else is identical."><style>text{font-family:Inter,system-ui,sans-serif}</style><rect x="0" y="0" width="1000" height="660" fill="#ffffff"/>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#1b1a17"/>
+          </marker>
+        </defs>
+
+        <!-- top input -->
+        <text x="500" y="18" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">1280-bit state  ·  20 rows × 64 columns  (a column = four 5-bit nibbles)</text>
+        <line x1="500" y1="26" x2="500" y2="58" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+
+        <!-- ============ ROUND TEMPLATE, rendered 3× ============ -->
+        <!-- Round 0 : yc = 120 -->
+        <g>
+          <rect x="8" y="62" width="984" height="116" rx="12" fill="none" stroke="#dcd8d0" stroke-width="1"/>
+          <text x="22" y="116" font-size="13" font-weight="700" fill="#1b1a17" font-family="Space Grotesk, sans-serif">Round 0</text>
+          <text x="22" y="134" font-size="10.5" fill="#6c6860" font-family="ui-monospace,monospace">r mod 3 = 0</text>
+
+          <!-- Super S-box group -->
+          <rect x="112" y="78" width="306" height="84" rx="10" fill="#edf3eb" stroke="#8fb587" stroke-width="1"/>
+          <text x="265" y="94" text-anchor="middle" font-size="10.5" fill="#6c6860">① Super S-box S′ · nonlinear, per column</text>
+          <rect x="126" y="104" width="64" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17" stroke-width="1"/>
+          <text x="158" y="122" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">S⁴</text>
+          <text x="158" y="136" text-anchor="middle" font-size="8.5" fill="#6c6860">4×5-bit</text>
+          <line x1="192" y1="124" x2="214" y2="124" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="216" y="104" width="62" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17" stroke-width="1"/>
+          <text x="247" y="122" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">MDS</text>
+          <text x="247" y="136" text-anchor="middle" font-size="8.5" fill="#6c6860">mix 4 nib.</text>
+          <line x1="280" y1="124" x2="302" y2="124" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="304" y="104" width="64" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17" stroke-width="1"/>
+          <text x="336" y="122" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">S⁴</text>
+          <text x="336" y="136" text-anchor="middle" font-size="8.5" fill="#6c6860">4×5-bit</text>
+
+          <line x1="418" y1="124" x2="442" y2="124" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+
+          <!-- Super Mixcolumn group -->
+          <rect x="444" y="78" width="330" height="84" rx="10" fill="#ebeef7" stroke="#8599c9" stroke-width="1"/>
+          <text x="609" y="94" text-anchor="middle" font-size="10.5" fill="#6c6860">② Super Mixcolumn M′ · linear diffusion</text>
+          <rect x="458" y="104" width="70" height="40" rx="7" fill="#f6e7d3" stroke="#c0701a" stroke-width="1.4"/>
+          <text x="493" y="128" text-anchor="middle" font-size="12.5" fill="#c0701a" font-weight="700">SR_X</text>
+          <line x1="528" y1="124" x2="550" y2="124" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="552" y="104" width="62" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17" stroke-width="1"/>
+          <text x="583" y="122" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">MDS</text>
+          <text x="583" y="136" text-anchor="middle" font-size="8.5" fill="#6c6860">per column</text>
+          <line x1="614" y1="124" x2="636" y2="124" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="638" y="104" width="84" height="40" rx="7" fill="#f6e7d3" stroke="#c0701a" stroke-width="1.4"/>
+          <text x="680" y="128" text-anchor="middle" font-size="12.5" fill="#c0701a" font-weight="700">SR_X⁻¹</text>
+
+          <line x1="774" y1="124" x2="798" y2="124" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+
+          <!-- round constant -->
+          <rect x="800" y="102" width="116" height="44" rx="8" fill="var(--panel)" stroke="#1b1a17" stroke-width="1"/>
+          <text x="858" y="121" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">③  ⊕ RC₀</text>
+          <text x="858" y="135" text-anchor="middle" font-size="9" fill="#6c6860">into row 0</text>
+        </g>
+        <line x1="500" y1="178" x2="500" y2="258" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+        <text x="512" y="222" font-size="10" fill="#6c6860">state</text>
+
+        <!-- Round 1 : yc = 320 -->
+        <g>
+          <rect x="8" y="262" width="984" height="116" rx="12" fill="none" stroke="#dcd8d0" stroke-width="1"/>
+          <text x="22" y="316" font-size="13" font-weight="700" fill="#1b1a17" font-family="Space Grotesk, sans-serif">Round 1</text>
+          <text x="22" y="334" font-size="10.5" fill="#6c6860" font-family="ui-monospace,monospace">r mod 3 = 1</text>
+          <rect x="112" y="278" width="306" height="84" rx="10" fill="#edf3eb" stroke="#8fb587" stroke-width="1"/>
+          <text x="265" y="294" text-anchor="middle" font-size="10.5" fill="#6c6860">① Super S-box S′ · nonlinear, per column</text>
+          <rect x="126" y="304" width="64" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="158" y="322" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">S⁴</text>
+          <text x="158" y="336" text-anchor="middle" font-size="8.5" fill="#6c6860">4×5-bit</text>
+          <line x1="192" y1="324" x2="214" y2="324" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="216" y="304" width="62" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="247" y="322" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">MDS</text>
+          <text x="247" y="336" text-anchor="middle" font-size="8.5" fill="#6c6860">mix 4 nib.</text>
+          <line x1="280" y1="324" x2="302" y2="324" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="304" y="304" width="64" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="336" y="322" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">S⁴</text>
+          <text x="336" y="336" text-anchor="middle" font-size="8.5" fill="#6c6860">4×5-bit</text>
+          <line x1="418" y1="324" x2="442" y2="324" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+          <rect x="444" y="278" width="330" height="84" rx="10" fill="#ebeef7" stroke="#8599c9" stroke-width="1"/>
+          <text x="609" y="294" text-anchor="middle" font-size="10.5" fill="#6c6860">② Super Mixcolumn M′ · linear diffusion</text>
+          <rect x="458" y="304" width="70" height="40" rx="7" fill="#f6e7d3" stroke="#c0701a" stroke-width="1.4"/>
+          <text x="493" y="328" text-anchor="middle" font-size="12.5" fill="#c0701a" font-weight="700">SR_Y</text>
+          <line x1="528" y1="324" x2="550" y2="324" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="552" y="304" width="62" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="583" y="322" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">MDS</text>
+          <text x="583" y="336" text-anchor="middle" font-size="8.5" fill="#6c6860">per column</text>
+          <line x1="614" y1="324" x2="636" y2="324" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="638" y="304" width="84" height="40" rx="7" fill="#f6e7d3" stroke="#c0701a" stroke-width="1.4"/>
+          <text x="680" y="328" text-anchor="middle" font-size="12.5" fill="#c0701a" font-weight="700">SR_Y⁻¹</text>
+          <line x1="774" y1="324" x2="798" y2="324" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+          <rect x="800" y="302" width="116" height="44" rx="8" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="858" y="321" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">③  ⊕ RC₁</text>
+          <text x="858" y="335" text-anchor="middle" font-size="9" fill="#6c6860">into row 0</text>
+        </g>
+        <line x1="500" y1="378" x2="500" y2="458" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+
+        <!-- Round 2 : yc = 520 -->
+        <g>
+          <rect x="8" y="462" width="984" height="116" rx="12" fill="none" stroke="#dcd8d0" stroke-width="1"/>
+          <text x="22" y="516" font-size="13" font-weight="700" fill="#1b1a17" font-family="Space Grotesk, sans-serif">Round 2</text>
+          <text x="22" y="534" font-size="10.5" fill="#6c6860" font-family="ui-monospace,monospace">r mod 3 = 2</text>
+          <rect x="112" y="478" width="306" height="84" rx="10" fill="#edf3eb" stroke="#8fb587" stroke-width="1"/>
+          <text x="265" y="494" text-anchor="middle" font-size="10.5" fill="#6c6860">① Super S-box S′ · nonlinear, per column</text>
+          <rect x="126" y="504" width="64" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="158" y="522" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">S⁴</text>
+          <text x="158" y="536" text-anchor="middle" font-size="8.5" fill="#6c6860">4×5-bit</text>
+          <line x1="192" y1="524" x2="214" y2="524" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="216" y="504" width="62" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="247" y="522" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">MDS</text>
+          <text x="247" y="536" text-anchor="middle" font-size="8.5" fill="#6c6860">mix 4 nib.</text>
+          <line x1="280" y1="524" x2="302" y2="524" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="304" y="504" width="64" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="336" y="522" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">S⁴</text>
+          <text x="336" y="536" text-anchor="middle" font-size="8.5" fill="#6c6860">4×5-bit</text>
+          <line x1="418" y1="524" x2="442" y2="524" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+          <rect x="444" y="478" width="330" height="84" rx="10" fill="#ebeef7" stroke="#8599c9" stroke-width="1"/>
+          <text x="609" y="494" text-anchor="middle" font-size="10.5" fill="#6c6860">② Super Mixcolumn M′ · linear diffusion</text>
+          <rect x="458" y="504" width="70" height="40" rx="7" fill="#f6e7d3" stroke="#c0701a" stroke-width="1.4"/>
+          <text x="493" y="528" text-anchor="middle" font-size="12.5" fill="#c0701a" font-weight="700">SR_Z</text>
+          <line x1="528" y1="524" x2="550" y2="524" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="552" y="504" width="62" height="40" rx="7" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="583" y="522" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">MDS</text>
+          <text x="583" y="536" text-anchor="middle" font-size="8.5" fill="#6c6860">per column</text>
+          <line x1="614" y1="524" x2="636" y2="524" stroke="#1b1a17" stroke-width="1.4" marker-end="url(#ah)"/>
+          <rect x="638" y="504" width="84" height="40" rx="7" fill="#f6e7d3" stroke="#c0701a" stroke-width="1.4"/>
+          <text x="680" y="528" text-anchor="middle" font-size="12.5" fill="#c0701a" font-weight="700">SR_Z⁻¹</text>
+          <line x1="774" y1="524" x2="798" y2="524" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+          <rect x="800" y="502" width="116" height="44" rx="8" fill="var(--panel)" stroke="#1b1a17"/>
+          <text x="858" y="521" text-anchor="middle" font-size="12.5" fill="#1b1a17" font-weight="600">③  ⊕ RC₂</text>
+          <text x="858" y="535" text-anchor="middle" font-size="9" fill="#6c6860">into row 0</text>
+        </g>
+        <line x1="500" y1="578" x2="500" y2="612" stroke="#1b1a17" stroke-width="1.6" marker-end="url(#ah)"/>
+        <text x="500" y="632" text-anchor="middle" font-size="11" fill="#6c6860">→ rounds 3 … 17  (shift-row keeps cycling X, Y, Z, X, …)</text>
+      </svg>
