@@ -11,3 +11,5 @@ attacks/data_test_*.dzn
 collision/
 attacks/data_v2_*.dzn
 attacks/libshim/
+attacks/data_kernel.dzn
+attacks/data_2round.dzn
